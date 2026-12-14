@@ -29,7 +29,6 @@ If the build fails, open the failed step in the run and send me the error text.
 
 ## Customise
 - Package / app ID: `ng.fitech.app` (change in `app/build.gradle.kts` before publishing if needed).
-- Logo: replace the placeholder in `app/src/main/res/drawable/ic_launcher_foreground.xml`
-  (Android Studio: right-click `res` > New > Image Asset to use the real Fitech logo).
-- Colours: `ui/Theme.kt`.
+- Logo: replace `app/src/main/res/drawable-nodpi/fitech_logo.png` (used for the app icon, splash screen and headers).
+- Colours (taken from the logo): `ui/Theme.kt`.
 - Contact details and service text: `ui/InfoScreens.kt`.

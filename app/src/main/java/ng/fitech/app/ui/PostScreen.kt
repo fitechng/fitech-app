@@ -66,8 +66,8 @@ private fun PostBody(post: Post) {
         <style>
           body { font-family: sans-serif; line-height: 1.6; padding: 16px; margin: 0; color: #1b2430; }
           img, video, iframe { max-width: 100%; height: auto; border-radius: 8px; }
-          h1 { font-size: 1.4em; color: #0B2545; }
-          a { color: #1366D6; }
+          h1 { font-size: 1.4em; color: #2A3586; }
+          a { color: #1F5FA0; }
           @media (prefers-color-scheme: dark) {
             body { background: #0F1D33; color: #E3E9F2; }
             h1 { color: #D9E6FB; }

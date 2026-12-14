@@ -5,6 +5,7 @@ import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -21,6 +22,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -43,11 +45,15 @@ private val services = listOf(
 
 @Composable
 private fun Header(title: String, subtitle: String) {
-    Column(
-        Modifier.fillMaxWidth().background(FitechNavy).padding(24.dp)
+    Row(
+        Modifier.fillMaxWidth().background(FitechGradient).padding(20.dp),
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(title, style = MaterialTheme.typography.headlineSmall, color = Color.White)
-        Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = Color(0xFFB7C9E8), modifier = Modifier.padding(top = 4.dp))
+        FitechLogo(size = 64.dp)
+        Column(Modifier.padding(start = 16.dp)) {
+            Text(title, style = MaterialTheme.typography.headlineSmall, color = Color.White)
+            Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = Color(0xFFE3ECF8), modifier = Modifier.padding(top = 4.dp))
+        }
     }
 }
 

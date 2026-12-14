@@ -57,8 +57,13 @@ fun BlogScreen(vm: BlogViewModel, onOpen: (Post) -> Unit, modifier: Modifier = M
 
     Column(modifier.fillMaxSize()) {
         Column(Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
-            Text("Fitech Blog", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
-            Text("Innovating Technology, Connecting Possibilities.", style = MaterialTheme.typography.bodySmall)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                FitechLogo(size = 48.dp)
+                Column(Modifier.padding(start = 12.dp)) {
+                    Text("Fitech Blog", style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
+                    Text("Innovating Technology, Connecting Possibilities.", style = MaterialTheme.typography.bodySmall)
+                }
+            }
             OutlinedTextField(
                 value = text,
                 onValueChange = { text = it },
