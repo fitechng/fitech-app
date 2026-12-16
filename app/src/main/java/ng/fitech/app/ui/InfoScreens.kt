@@ -123,6 +123,21 @@ fun ContactScreen(modifier: Modifier = Modifier) {
                 Icon(Icons.Filled.Language, contentDescription = null)
                 Text("  fitechng.wordpress.com")
             }
+            Button(
+                onClick = {
+                    val subject = Uri.encode("Project enquiry - Fitech Nig Ltd")
+                    val body = Uri.encode(
+                        "Hello Fitech Nig Ltd,\n\nI would like to make an enquiry about your services.\n\n" +
+                            "Service of interest:\nProject location:\nBrief description of what I need:\n\nThank you."
+                    )
+                    context.startActivity(
+                        Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:$EMAIL?subject=$subject&body=$body"))
+                    )
+                },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text("  Send a project enquiry")
+            }
         }
     }
 }
