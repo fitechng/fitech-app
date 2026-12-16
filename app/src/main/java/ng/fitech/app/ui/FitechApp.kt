@@ -7,6 +7,7 @@ import androidx.compose.material.icons.filled.Article
 import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Phone
+import androidx.compose.material.icons.filled.Workspaces
 import androidx.compose.material.icons.filled.SmartToy
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
@@ -29,6 +30,7 @@ private enum class Tab(val label: String, val icon: ImageVector) {
     Blog("Blog", Icons.Filled.Article),
     AI("Fitech AI", Icons.Filled.SmartToy),
     Services("Services", Icons.Filled.Build),
+    Projects("Projects", Icons.Filled.Workspaces),
     About("About", Icons.Filled.Info),
     Contact("Contact", Icons.Filled.Phone)
 }
@@ -64,6 +66,7 @@ fun FitechApp(vm: BlogViewModel = viewModel()) {
             Tab.Blog -> BlogScreen(vm, onOpen = { openPost = it }, modifier = m)
             Tab.AI -> AiScreen(m)
             Tab.Services -> ServicesScreen(m)
+            Tab.Projects -> ProjectsScreen(m)
             Tab.About -> AboutScreen(m)
             Tab.Contact -> ContactScreen(m)
         }
