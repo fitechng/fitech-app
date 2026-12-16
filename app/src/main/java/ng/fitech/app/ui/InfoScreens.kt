@@ -44,7 +44,7 @@ private val services = listOf(
 )
 
 @Composable
-private fun Header(title: String, subtitle: String) {
+fun Header(title: String, subtitle: String) {
     Row(
         Modifier.fillMaxWidth().background(FitechGradient).padding(20.dp),
         verticalAlignment = Alignment.CenterVertically
