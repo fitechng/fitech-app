@@ -1,5 +1,6 @@
 package ng.fitech.app.ui
 
+import android.content.Context
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -20,6 +21,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -35,19 +37,27 @@ import java.net.URL
 
 private const val FITCH_AI_ENDPOINT = "https://fitech-ai.fitechbot1.workers.dev/api/chat"
 private const val MAX_HISTORY_ITEMS = 8
+private const val MAX_STORED_MESSAGES = 100
 private const val MAX_MESSAGE_LENGTH = 4000
+private const val CHAT_PREFS = "fitech_ai_chat"
+private const val CHAT_MESSAGES_KEY = "messages"
 
 private data class ChatMessage(val role: String, val content: String)
 
 @Composable
 fun AiScreen(modifier: Modifier = Modifier) {
-    val messages = remember { mutableStateListOf<ChatMessage>() }
+    val context = LocalContext.current.applicationContext
+    val messages = remember { mutableStateListOf<ChatMessage>().apply { addAll(loadChatMessages(context)) } }
     var draft by rememberSaveable { mutableStateOf("") }
     var sending by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
     val scope = rememberCoroutineScope()
     val listState = rememberLazyListState()
     val clipboard = LocalClipboardManager.current
+
+    LaunchedEffect(messages.size) {
+        saveChatMessages(context, messages)
+    }
 
     LaunchedEffect(messages.size, sending) {
         val last = messages.size + if (sending) 1 else 0
@@ -157,6 +167,36 @@ fun AiScreen(modifier: Modifier = Modifier) {
         }
         Spacer(Modifier.windowInsetsBottomHeight(WindowInsets.navigationBars))
     }
+}
+
+private fun loadChatMessages(context: Context): List<ChatMessage> {
+    return try {
+        val raw = context.getSharedPreferences(CHAT_PREFS, Context.MODE_PRIVATE)
+            .getString(CHAT_MESSAGES_KEY, null) ?: return emptyList()
+        val json = JSONArray(raw)
+        val start = (json.length() - MAX_STORED_MESSAGES).coerceAtLeast(0)
+        buildList {
+            for (index in start until json.length()) {
+                val item = json.optJSONObject(index) ?: continue
+                val role = item.optString("role")
+                val content = item.optString("content")
+                if ((role == "user" || role == "assistant") && content.isNotBlank()) {
+                    add(ChatMessage(role, content))
+                }
+            }
+        }
+    } catch (_: Exception) {
+        emptyList()
+    }
+}
+
+private fun saveChatMessages(context: Context, messages: List<ChatMessage>) {
+    val json = JSONArray()
+    messages.takeLast(MAX_STORED_MESSAGES).forEach { message ->
+        json.put(JSONObject().put("role", message.role).put("content", message.content))
+    }
+    context.getSharedPreferences(CHAT_PREFS, Context.MODE_PRIVATE)
+        .edit().putString(CHAT_MESSAGES_KEY, json.toString()).apply()
 }
 
 private fun sendFitechMessage(
