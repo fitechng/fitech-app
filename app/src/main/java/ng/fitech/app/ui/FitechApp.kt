@@ -1,6 +1,7 @@
 package ng.fitech.app.ui
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -36,7 +37,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -91,12 +94,7 @@ fun FitechApp(vm: BlogViewModel = viewModel()) {
             Tab.Blog -> BlogScreen(vm, onOpen = { openPost = it }, modifier = m)
             Tab.Services -> ServicesScreen(m)
             Tab.Projects -> ProjectsScreen(m)
-            Tab.More -> MoreScreen(
-                modifier = m,
-                onAi = { tab = Tab.More; MoreDestination.current = MoreDestination.AI },
-                onAbout = { MoreDestination.current = MoreDestination.ABOUT },
-                onContact = { MoreDestination.current = MoreDestination.CONTACT }
-            )
+            Tab.More -> MoreScreen(modifier = m)
         }
     }
 }
@@ -106,29 +104,48 @@ private object MoreDestination {
     const val AI = 1
     const val ABOUT = 2
     const val CONTACT = 3
-    var current: Int = MENU
 }
 
 @Composable
-private fun MoreScreen(
-    modifier: Modifier = Modifier,
-    onAi: () -> Unit,
-    onAbout: () -> Unit,
-    onContact: () -> Unit
-) {
+private fun MoreScreen(modifier: Modifier = Modifier) {
     var destination by rememberSaveable { mutableStateOf(MoreDestination.MENU) }
+    BackHandler(enabled = destination != MoreDestination.MENU) {
+        destination = MoreDestination.MENU
+    }
+
     when (destination) {
-        MoreDestination.AI -> AiScreen(modifier)
-        MoreDestination.ABOUT -> AboutScreen(modifier)
-        MoreDestination.CONTACT -> ContactScreen(modifier)
+        MoreDestination.AI -> Column(modifier.fillMaxSize()) {
+            androidx.compose.material3.TextButton(onClick = { destination = MoreDestination.MENU }) {
+                Text("← Back")
+            }
+            AiScreen(Modifier.weight(1f))
+        }
+        MoreDestination.ABOUT -> Column(modifier.fillMaxSize()) {
+            androidx.compose.material3.TextButton(onClick = { destination = MoreDestination.MENU }) {
+                Text("← Back")
+            }
+            AboutScreen(Modifier.weight(1f))
+        }
+        MoreDestination.CONTACT -> Column(modifier.fillMaxSize()) {
+            androidx.compose.material3.TextButton(onClick = { destination = MoreDestination.MENU }) {
+                Text("← Back")
+            }
+            ContactScreen(Modifier.weight(1f))
+        }
         else -> Column(
             modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Header("More from Fitech", "Company information and ways to connect")
-            MoreLink("Fitech AI", "Ask questions and explore technology topics", onAi)
-            MoreLink("About Fitech", "Learn about our company and vision", onAbout)
-            MoreLink("Contact us", "Call, email or send a project enquiry", onContact)
+            MoreLink("Fitech AI", "Ask questions and explore technology topics") {
+                destination = MoreDestination.AI
+            }
+            MoreLink("About Fitech", "Learn about our company and vision") {
+                destination = MoreDestination.ABOUT
+            }
+            MoreLink("Contact us", "Call, email or send a project enquiry") {
+                destination = MoreDestination.CONTACT
+            }
         }
     }
 }
@@ -160,10 +177,10 @@ private fun HomeScreen(
         modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 20.dp)
     ) {
         Column(Modifier.fillMaxWidth().background(FitechGradient).padding(20.dp)) {
-            Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
                 FitechLogo(size = 64.dp)
                 Column(Modifier.padding(start = 14.dp)) {
-                    Text("Fitech Nig Ltd", style = MaterialTheme.typography.headlineSmall, color = androidx.compose.ui.graphics.Color.White)
+                    Text("Fitech Nig Ltd", style = MaterialTheme.typography.headlineSmall, color = Color.White)
                     Text("Innovating Technology, Connecting Possibilities.", style = MaterialTheme.typography.bodySmall, color = androidx.compose.ui.graphics.Color.White)
                 }
             }
@@ -202,7 +219,7 @@ private fun HomeScreen(
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
+                verticalAlignment = Alignment.CenterVertically
             ) {
                 Text("Latest from the blog", style = MaterialTheme.typography.titleLarge)
                 androidx.compose.material3.TextButton(onClick = onBlog) { Text("View all") }
